@@ -20,19 +20,33 @@ if [[ ! -f /etc/signaldesk/vnc.pass ]]; then
   exit 1
 fi
 
-echo "[1/3] Installing runtime scripts..."
+echo "[1/4] Installing runtime scripts..."
 install -d -m 0755 -o root -g root "${INSTALL_DIR}/scripts"
-install -m 0755 -o root -g root "${REPO_DIR}/scripts/sdrtrunk-launch.sh" "${INSTALL_DIR}/scripts/sdrtrunk-launch.sh"
+install -m 0755 -o root -g root "${REPO_DIR}/scripts/sdrtrunk-launch.sh"  "${INSTALL_DIR}/scripts/sdrtrunk-launch.sh"
+install -m 0755 -o root -g root "${REPO_DIR}/scripts/backup_playlist.sh"  "${INSTALL_DIR}/scripts/backup_playlist.sh"
 
-echo "[2/3] Installing systemd units..."
+echo "[2/4] Setting up noVNC web root..."
+install -d -m 0755 -o root -g root "${INSTALL_DIR}/web"
+install -m 0644 -o root -g root "${REPO_DIR}/deploy/novnc/index.html" "${INSTALL_DIR}/web/index.html"
+# Symlink noVNC assets into our web root so vnc.html and core/ are available
+for item in /usr/share/novnc/*/; do
+  ln -sfn "${item}" "${INSTALL_DIR}/web/$(basename "${item}")"
+done
+for f in vnc.html app.html favicon.ico; do
+  [[ -f "/usr/share/novnc/${f}" ]] && ln -sf "/usr/share/novnc/${f}" "${INSTALL_DIR}/web/${f}" || true
+done
+
+echo "[3/4] Installing systemd units..."
 install -m 0644 -o root -g root "${REPO_DIR}"/deploy/systemd/signaldesk-*.service /etc/systemd/system/
+install -m 0644 -o root -g root "${REPO_DIR}"/deploy/systemd/signaldesk-playlist-backup.timer /etc/systemd/system/
 systemctl daemon-reload
 
-echo "[3/3] Enabling services..."
+echo "[4/4] Enabling services and timers..."
 systemctl enable --now signaldesk-xvfb.service
 systemctl enable --now signaldesk-fluxbox.service
 systemctl enable --now signaldesk-x11vnc.service
 systemctl enable --now signaldesk-novnc.service
 systemctl enable --now signaldesk-sdrtrunk.service
+systemctl enable --now signaldesk-playlist-backup.timer
 
 echo "SignalDesk services installed and started."
