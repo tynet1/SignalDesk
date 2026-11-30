@@ -26,7 +26,9 @@
 
 3. SDR device index shifts across reboot
 - Symptom: wrong tuner assigned, decode failures
-- Fix: set unique SDR serial numbers and map them predictably
+- Fix: assign EEPROM serials with `sudo bash scripts/setup_rtl_serial.sh` — SDRTrunk
+  then identifies tuners by serial (`00000001` = control, `00000002` = voice) regardless
+  of USB insertion order. See `docs/dual-sdr-setup.md`.
 
 4. RTL dongle claimed by DVB kernel driver
 - Symptom: dongle appears in USB list but SDR software cannot use it

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalDesk</title>
+  <style>
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --border:    #30363d;
+      --text:      #e6edf3;
+      --muted:     #8b949e;
+      --accent:    #388bfd;
+      --accent-bg: #1f3a6e;
+      --green:     #3fb950;
+      --yellow:    #d29922;
+      --red:       #f85149;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      gap: 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: var(--accent-bg);
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-icon svg { width: 1.4rem; height: 1.4rem; }
+    .logo-text h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
+    .logo-text p  { font-size: 0.8rem; color: var(--muted); margin-top: 1px; }
+
+    .connect-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .connect-btn:hover { opacity: 0.85; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .card h2 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .card ul li {
+      font-size: 0.85rem;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .card ul li::before {
+      content: "›";
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+    .pill.green  { background: #0d3320; color: var(--green); }
+    .pill.yellow { background: #2d2200; color: var(--yellow); }
+
+    .footer {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    code {
+      background: var(--border);
+      border-radius: 3px;
+      padding: 0.1rem 0.35rem;
+      font-size: 0.8rem;
+      font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo">
+    <div class="logo-icon">
+      <!-- radio wave icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="#388bfd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12 Q6 4 12 12 Q18 20 22 12"/>
+        <circle cx="12" cy="12" r="1.5" fill="#388bfd" stroke="none"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <h1>SignalDesk</h1>
+      <p>Headless SDRTrunk · noVNC remote control</p>
+    </div>
+  </div>
+
+  <a class="connect-btn" href="vnc.html?autoconnect=true&reconnect=true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+    </svg>
+    Connect to SDRTrunk
+  </a>
+
+  <div class="cards">
+
+    <div class="card">
+      <h2>RadioReference</h2>
+      <ul>
+        <li>Requires <span class="pill yellow">Premium</span> RR account</li>
+        <li>In SDRTrunk: <strong>View › RadioReference</strong></li>
+        <li>Log in with your RR username + password</li>
+        <li>Browse by county → import trunked system</li>
+        <li>Systems save to playlist automatically</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Analog Channels</h2>
+      <ul>
+        <li>SDRTrunk supports NBFM natively</li>
+        <li>In Playlist Editor: <strong>Add Channel</strong></li>
+        <li>Set Decoder to <strong>NBFM</strong>, enter frequency</li>
+        <li>Set squelch threshold to suit your signal</li>
+        <li>Works alongside trunked systems simultaneously</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Dual RTL-SDR</h2>
+      <ul>
+        <li>Dongle <code>00000001</code> <span class="pill green">control</span> — locks to control channel</li>
+        <li>Dongle <code>00000002</code> <span class="pill green">voice</span> — hops to active calls</li>
+        <li>Set serials: <code>setup_rtl_serial.sh</code></li>
+        <li>Assign tuners per channel in Playlist Editor</li>
+        <li>See <strong>docs/dual-sdr-setup.md</strong></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Playlist &amp; Backups</h2>
+      <ul>
+        <li>SDRTrunk auto-saves all systems on exit</li>
+        <li>Playlist: <code>/var/lib/signaldesk/SDRTrunk/playlist/default.xml</code></li>
+        <li>Daily backup via systemd timer</li>
+        <li>Restore: <code>backup_playlist.sh restore</code></li>
+        <li>Backups kept for 14 days</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>VNC password: <code>sudo bash scripts/set_vnc_password.sh</code> &nbsp;·&nbsp; <a href="https://github.com/DSheirer/sdrtrunk/releases" target="_blank">SDRTrunk releases</a></p>
+  </div>
+
+</body>
+</html>

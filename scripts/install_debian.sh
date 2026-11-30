@@ -10,6 +10,7 @@ SIGNALDESK_USER="${SIGNALDESK_USER:-signaldesk}"
 SIGNALDESK_GROUP="${SIGNALDESK_GROUP:-signaldesk}"
 SIGNALDESK_HOME="${SIGNALDESK_HOME:-/var/lib/signaldesk}"
 SIGNALDESK_INSTALL_DIR="${SIGNALDESK_INSTALL_DIR:-/opt/signaldesk}"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 echo "[1/5] Installing OS packages..."
 apt-get update
@@ -55,6 +56,8 @@ echo "[3/5] Creating directories..."
 install -d -m 0755 -o "${SIGNALDESK_USER}" -g "${SIGNALDESK_GROUP}" "${SIGNALDESK_HOME}"
 install -d -m 0755 -o "${SIGNALDESK_USER}" -g "${SIGNALDESK_GROUP}" "${SIGNALDESK_HOME}/.vnc"
 install -d -m 0755 -o "${SIGNALDESK_USER}" -g "${SIGNALDESK_GROUP}" "${SIGNALDESK_HOME}/logs"
+install -d -m 0755 -o "${SIGNALDESK_USER}" -g "${SIGNALDESK_GROUP}" "${SIGNALDESK_HOME}/SDRTrunk/playlist"
+install -d -m 0755 -o "${SIGNALDESK_USER}" -g "${SIGNALDESK_GROUP}" "${SIGNALDESK_HOME}/playlist-backups"
 install -d -m 0755 -o root -g root "${SIGNALDESK_INSTALL_DIR}"
 install -d -m 0750 -o root -g "${SIGNALDESK_GROUP}" /etc/signaldesk
 
@@ -67,6 +70,13 @@ EOF
 if ! modprobe -r dvb_usb_rtl28xxu rtl2832 rtl2830 2>/dev/null; then
   echo "Note: could not unload RTL-SDR kernel modules (may not be loaded — that's fine)."
 fi
+
+echo "Installing RTL-SDR udev rules..."
+install -m 0644 -o root -g root \
+  "${REPO_DIR}/deploy/udev/99-rtlsdr-signaldesk.rules" \
+  /etc/udev/rules.d/99-rtlsdr-signaldesk.rules
+udevadm control --reload-rules
+udevadm trigger --subsystem-match=usb || true
 
 echo "[4/5] Creating initial VNC password file..."
 if [[ ! -f /etc/signaldesk/vnc.pass ]]; then

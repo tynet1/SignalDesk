@@ -1,0 +1,12 @@
+[Unit]
+Description=SignalDesk playlist backup
+After=signaldesk-sdrtrunk.service
+
+[Service]
+Type=oneshot
+User=signaldesk
+Group=signaldesk
+ExecStart=/opt/signaldesk/scripts/backup_playlist.sh
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=signaldesk-playlist-backup
